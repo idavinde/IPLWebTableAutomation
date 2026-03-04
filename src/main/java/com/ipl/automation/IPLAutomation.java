@@ -52,31 +52,13 @@ public class IPLAutomation {
 			//}
 		}
 		
-//		System.out.println("=== All Teams ===");
-//        teamList.stream().forEach(System.out::println);
-//
-//        
-//        Comparator<Team> byPointsThenNrr =
-//                Comparator.comparingInt(Team::getPoints);
-//                          //.thenComparingDouble(Team::getNrr);
-//
-//        Team topTeam = teamList.stream()
-//                .max(byPointsThenNrr)
-//                .orElseThrow(() -> new RuntimeException("No teams found in table."));
-//
-//        System.out.println("\n=== Top Team (Points -> NRR) ===");
-//        System.out.println(topTeam);
+		int maxPoint = teamList.stream().mapToInt(i -> i.getPoints()).max().orElse(0);
 		
-		int maxPoint = teamList.stream().mapToInt(Team::getPoints).max().orElse(0);
+		teamList.stream().filter(i -> i.getPoints()==maxPoint).map(i->i.getTeamName()).forEach(i-> System.out.println(i));
 		
-		List<Team> highestPointTeam=teamList.stream().filter(t->t.getPoints()== maxPoint).toList();
+		Team highestNrrTeam = teamList.stream().filter(i -> i.getPoints()==maxPoint).max(Comparator.comparingDouble(i -> i.getNrr())).orElse(null);
 		
-		highestPointTeam.stream().forEach(System.out::println);
-		
-		Team highestNRRTeam= highestPointTeam.stream().max(Comparator.comparingDouble(Team::getNrr)).orElse(null);
-		
-		System.out.println(highestNRRTeam);
-
+		System.out.println(highestNrrTeam);
 		
 	}
 }
